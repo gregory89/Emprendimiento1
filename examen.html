@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Examen de Emprendimiento - LAES</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #fef3c7, #e0f2fe);
+      color: #0f172a;
+    }
+
+    .exam-wrapper {
+      width: 100%;
+      max-width: 880px;
+      background-color: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 18px 32px rgba(15, 23, 42, 0.18);
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      padding: 2rem 2.2rem 2.4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exam-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-left: 6px solid #f97316;
+      border-radius: 14px 0 0 14px;
+      pointer-events: none;
+    }
+
+    .exam-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .exam-header-main h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      margin-bottom: 0.25rem;
+    }
+
+    .exam-header-main p {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    .exam-meta {
+      text-align: right;
+      font-size: 0.8rem;
+      color: #4b5563;
+    }
+
+    .exam-meta strong {
+      display: block;
+      color: #1f2937;
+    }
+
+    .question {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .question:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .question-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+      color: #111827;
+    }
+
+    .question-topic {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #f97316;
+      margin-bottom: 0.25rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      color: #111827;
+    }
+
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      font-weight: 400;
+    }
+
+    .options input[type="radio"],
+    .options input[type="checkbox"] {
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    textarea,
+    input[type="text"] {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+      font-size: 0.9rem;
+      outline: none;
+      background-color: #eff6ff;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    textarea:focus,
+    input[type="text"]:focus {
+      border-color: #2563eb;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+
+    .feedback {
+      margin-top: 0.4rem;
+      font-size: 0.82rem;
+      display: none;
+      padding: 0.35rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .feedback.correct {
+      display: block;
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #4ade80;
+    }
+
+    .feedback.incorrect {
+      display: block;
+      background-color: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+
+    .feedback.neutral {
+      display: block;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .exam-footer {
+      margin-top: 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      border: none;
+      cursor: pointer;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.4);
+      background: linear-gradient(135deg, #1d4ed8, #1d4ed8);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
+    }
+
+    .btn-link {
+      border: none;
+      background: none;
+      color: #2563eb;
+      font-size: 0.86rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .score {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1d4ed8;
+    }
+
+    /* Barra de progreso */
+    .progress-wrap {
+      margin-bottom: 1.5rem;
+    }
+    .progress-label {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 0.35rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f97316, #ea580c);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* Actividad: Relacionar (arrastrar y soltar) */
+    .activity-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fff;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      margin-bottom: 0.35rem;
+    }
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    @media (max-width: 600px) {
+      .match-grid { grid-template-columns: 1fr; }
+    }
+    .match-column h3 {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .drag-item, .drop-zone {
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 0.4rem;
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .drag-item {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 2px dashed #3b82f6;
+      color: #1e40af;
+    }
+    .drag-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+    .drag-item.dragging {
+      opacity: 0.6;
+      cursor: grabbing;
+    }
+    .drop-zone {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      min-height: 44px;
+      color: #64748b;
+    }
+    .drop-zone.drag-over {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #166534;
+    }
+    .drop-zone.matched {
+      background: #dcfce7;
+      border-style: solid;
+      border-color: #22c55e;
+      color: #166534;
+      cursor: default;
+    }
+    .drop-zone .placeholder {
+      font-style: italic;
+    }
+    .drop-zone .def-text {
+      font-size: 0.85rem;
+      color: inherit;
+    }
+
+    /* Actividad: Ordenar pasos */
+    .order-list {
+      list-style: none;
+      margin-top: 0.75rem;
+    }
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 0.4rem;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .order-item:hover {
+      border-color: #3b82f6;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+    }
+    .order-item.dragging {
+      opacity: 0.6;
+      cursor: grabbing;
+    }
+    .order-item .order-handle {
+      font-weight: 700;
+      color: #f97316;
+      font-size: 1rem;
+      user-select: none;
+    }
+    .order-item .order-text {
+      flex: 1;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    /* Actividad: Rompecabezas de palabra */
+    .word-puzzle-box {
+      margin-top: 0.75rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2px dashed #f59e0b;
+      border-radius: 12px;
+    }
+    .word-puzzle-letters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+    .puzzle-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      background: #fff;
+      border: 2px solid #f59e0b;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #b45309;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+    .puzzle-letter:hover {
+      transform: scale(1.08);
+      background: #fef3c7;
+    }
+    .puzzle-letter.used {
+      opacity: 0.4;
+      cursor: default;
+      transform: scale(0.95);
+    }
+    .word-puzzle-answer {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      min-height: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .word-puzzle-answer .slot {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-bottom: 3px solid #1d4ed8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+    .word-puzzle-hint {
+      font-size: 0.8rem;
+      color: #64748b;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    .feedback.pop-in {
+      animation: popIn 0.35s ease;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Rúbrica de evaluación */
+    .rubric-wrap {
+      margin-top: 1.8rem;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .rubric-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1rem;
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+    .rubric-header:hover {
+      opacity: 0.95;
+    }
+    .rubric-header .rubric-toggle {
+      font-size: 1.1rem;
+      transition: transform 0.25s ease;
+    }
+    .rubric-wrap.open .rubric-toggle {
+      transform: rotate(180deg);
+    }
+    .rubric-body {
+      display: none;
+      padding: 1rem;
+    }
+    .rubric-wrap.open .rubric-body {
+      display: block;
+    }
+    .rubric-table-wrap {
+      overflow-x: auto;
+    }
+    .rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .rubric-table th,
+    .rubric-table td {
+      padding: 0.5rem 0.6rem;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+    }
+    .rubric-table th {
+      background: #1d4ed8;
+      color: #fff;
+      font-weight: 600;
+    }
+    .rubric-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    .rubric-table tr:hover {
+      background: #eff6ff;
+    }
+    .rubric-table .level-excelente { background: #dcfce7 !important; color: #166534; }
+    .rubric-table .level-satisfactorio { background: #dbeafe !important; color: #1e40af; }
+    .rubric-table .level-desarrollo { background: #fef3c7 !important; color: #92400e; }
+    .rubric-table .level-insuficiente { background: #fee2e2 !important; color: #b91c1c; }
+    .rubric-total {
+      font-weight: 700;
+      background: #f1f5f9 !important;
+    }
+    .rubric-note {
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 720px) {
+      .exam-wrapper {
+        padding: 1.7rem 1.4rem 2rem;
+      }
+
+      .exam-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .exam-meta {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="exam-wrapper">
+    <div class="exam-inner">
+      <header class="exam-header">
+        <div class="exam-header-main">
+          <p id="welcomeMsg" style="font-size:0.85rem;color:#1d4ed8;margin-bottom:0.25rem;font-weight:600;"></p>
+          <h1>Examen de Emprendimiento – LAES</h1>
+          <p>Responde las siguientes preguntas. Recibirás retroalimentación inmediata en cada una.</p>
+        </div>
+        <div class="exam-meta">
+          <strong>Duración sugerida: 30 min</strong>
+          Actividades: 11
+        </div>
+      </header>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Progreso</span>
+          <span id="progressText">0 / 11</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <form id="examForm">
+        <section class="question" data-type="mcq" data-correct="c">
+          <div class="question-topic">1. Valores y habilidades emprendedoras</div>
+          <h2 class="question-title">
+            ¿Cuál de las siguientes opciones refleja mejor un valor clave en una persona emprendedora?
+          </h2>
+          <div class="options">
+            <label>
+              <input type="radio" name="q1" value="a">
+              Lograr ganancias rápidas sin importar las consecuencias.
+            </label>
+            <label>
+              <input type="radio" name="q1" value="b">
+              Evitar cualquier tipo de riesgo y cambio.
+            </label>
+            <label>
+              <input type="radio" name="q1" value="c">
+              Perseverar ante las dificultades y aprender de los errores.
+            </label>
+            <label>
+              <input type="radio" name="q1" value="d">
+              Trabajar siempre en solitario para no depender de los demás.
+            </label>
+          </div>
+          <div class="feedback" id="fb-q1"></div>
+        </section>
+
+        <section class="question" data-type="mcq" data-correct="b">
+          <div class="question-topic">1. Valores y habilidades emprendedoras</div>
+          <h2 class="question-title">
+            ¿Cuál situación muestra mejor la habilidad de "identificar oportunidades"?
+          </h2>
+          <div class="options">
+            <label>
+              <input type="radio" name="q2" value="a">
+              Presentar un proyecto sin investigar las necesidades del entorno.
+            </label>
+            <label>
+              <input type="radio" name="q2" value="b">
+              Observar problemas cotidianos y proponer ideas de negocio que los solucionen.
+            </label>
+            <label>
+              <input type="radio" name="q2" value="c">
+              Esperar a que otra persona cree la idea y solo ayudar a ejecutarla.
+            </label>
+            <label>
+              <input type="radio" name="q2" value="d">
+              Rechazar toda idea nueva porque implica salir de la zona de confort.
+            </label>
+          </div>
+          <div class="feedback" id="fb-q2"></div>
+        </section>
+
+        <section class="question" data-type="mcq" data-correct="c">
+          <div class="question-topic">2. Plan de Vida Emprendedor</div>
+          <h2 class="question-title">
+            En un Plan de Vida Emprendedor, ¿qué elemento es esencial para transformar un sueño en un objetivo alcanzable?
+          </h2>
+          <div class="options">
+            <label>
+              <input type="radio" name="q3" value="a">
+              Tener muchas ideas diferentes sin priorizarlas.
+            </label>
+            <label>
+              <input type="radio" name="q3" value="b">
+              Depender únicamente de la motivación del momento.
+            </label>
+            <label>
+              <input type="radio" name="q3" value="c">
+              Definir metas específicas, medibles y con un plazo de tiempo claro.
+            </label>
+            <label>
+              <input type="radio" name="q3" value="d">
+              Cambiar de meta cada vez que aparece una dificultad.
+            </label>
+          </div>
+          <div class="feedback" id="fb-q3"></div>
+        </section>
+
+        <!-- Actividad dinámica: Relacionar conceptos con definiciones -->
+        <section class="question" data-type="match" id="activity-match">
+          <span class="activity-badge">🧩 Relacionar conceptos</span>
+          <div class="question-topic">4. Glosario colaborativo</div>
+          <h2 class="question-title">
+            Arrastra cada concepto a su definición correcta.
+          </h2>
+          <div class="match-grid">
+            <div class="match-column">
+              <h3>Conceptos</h3>
+              <div class="drag-item" draggable="true" data-match="B">Propuesta de valor</div>
+              <div class="drag-item" draggable="true" data-match="D">Mercado meta</div>
+              <div class="drag-item" draggable="true" data-match="A">Inversión inicial</div>
+              <div class="drag-item" draggable="true" data-match="C">Viabilidad</div>
+            </div>
+            <div class="match-column">
+              <h3>Definiciones</h3>
+              <div class="drop-zone" data-id="A"><span class="def-text">Dinero necesario para poner en marcha el negocio.</span></div>
+              <div class="drop-zone" data-id="B"><span class="def-text">Beneficio o solución diferencial que ofreces al cliente.</span></div>
+              <div class="drop-zone" data-id="C"><span class="def-text">Si la idea puede funcionar en la realidad (mercado, recursos).</span></div>
+              <div class="drop-zone" data-id="D"><span class="def-text">Grupo de clientes al que se dirige tu oferta.</span></div>
+            </div>
+          </div>
+          <div class="feedback" id="fb-match"></div>
+        </section>
+
+        <section class="question" data-type="tf" data-correct="true">
+          <div class="question-topic">3. Dinámica "El inversor"</div>
+          <h2 class="question-title">
+            En la dinámica "El inversor", uno de los criterios importantes para evaluar una idea de negocio
+            es si resuelve un problema real para un grupo de personas.
+          </h2>
+          <div class="options">
+            <label>
+              <input type="radio" name="q4" value="true"> Verdadero
+            </label>
+            <label>
+              <input type="radio" name="q4" value="false"> Falso
+            </label>
+          </div>
+          <div class="feedback" id="fb-q4"></div>
+        </section>
+
+        <section class="question" data-type="tf" data-correct="false">
+          <div class="question-topic">4. Glosario colaborativo</div>
+          <h2 class="question-title">
+            El glosario colaborativo solo sirve para memorizar definiciones y no aporta al aprendizaje entre compañeros.
+          </h2>
+          <div class="options">
+            <label>
+              <input type="radio" name="q5" value="true"> Verdadero
+            </label>
+            <label>
+              <input type="radio" name="q5" value="false"> Falso
+            </label>
+          </div>
+          <div class="feedback" id="fb-q5"></div>
+        </section>
+
+        <!-- Actividad dinámica: Ordenar pasos del Plan de Vida Emprendedor -->
+        <section class="question" data-type="order" id="activity-order">
+          <span class="activity-badge">📋 Ordenar pasos</span>
+          <div class="question-topic">2. Plan de Vida Emprendedor</div>
+          <h2 class="question-title">
+            Ordena los pasos del Plan de Vida Emprendedor arrastrando. El orden correcto va de 1 a 4.
+          </h2>
+          <ul class="order-list" id="orderList">
+            <li class="order-item" data-order="2"><span class="order-handle">⋮⋮</span><span class="order-text">Definir metas específicas y medibles</span></li>
+            <li class="order-item" data-order="1"><span class="order-handle">⋮⋮</span><span class="order-text">Identificar sueños y aspiraciones a largo plazo</span></li>
+            <li class="order-item" data-order="4"><span class="order-handle">⋮⋮</span><span class="order-text">Ejecutar y revisar el plan de acción</span></li>
+            <li class="order-item" data-order="3"><span class="order-handle">⋮⋮</span><span class="order-text">Diseñar un plan de acción con plazos</span></li>
+          </ul>
+          <div class="feedback" id="fb-order"></div>
+        </section>
+
+        <!-- Actividad dinámica: Rompecabezas de palabra -->
+        <section class="question" data-type="puzzle" id="activity-puzzle">
+          <span class="activity-badge">🔤 Rompecabezas de palabra</span>
+          <div class="question-topic">1. Valores emprendedores</div>
+          <h2 class="question-title">
+            Las letras están desordenadas. Haz clic en el orden correcto para formar la palabra clave del emprendimiento (significa “no rendirse”).
+          </h2>
+          <div class="word-puzzle-box">
+            <div class="word-puzzle-letters" id="puzzleLetters">
+              <span class="puzzle-letter" data-letter="R">R</span>
+              <span class="puzzle-letter" data-letter="N">N</span>
+              <span class="puzzle-letter" data-letter="A">A</span>
+              <span class="puzzle-letter" data-letter="E">E</span>
+              <span class="puzzle-letter" data-letter="C">C</span>
+              <span class="puzzle-letter" data-letter="E">E</span>
+              <span class="puzzle-letter" data-letter="V">V</span>
+              <span class="puzzle-letter" data-letter="P">P</span>
+              <span class="puzzle-letter" data-letter="E">E</span>
+              <span class="puzzle-letter" data-letter="R">R</span>
+              <span class="puzzle-letter" data-letter="S">S</span>
+              <span class="puzzle-letter" data-letter="E">E</span>
+            </div>
+            <div class="word-puzzle-answer" id="puzzleAnswer"></div>
+            <button type="button" class="btn-primary" id="puzzleReset" style="margin-top:0.5rem; padding:0.4rem 0.8rem; font-size:0.85rem;">Reiniciar palabra</button>
+          </div>
+          <p class="word-puzzle-hint">Palabra de 12 letras (persistencia, no rendirse). Si te equivocas, usa «Reiniciar palabra».</p>
+          <div class="feedback" id="fb-puzzle"></div>
+        </section>
+
+        <section class="question" data-type="short">
+          <div class="question-topic">4. Glosario colaborativo – Conceptos clave</div>
+          <h2 class="question-title">
+            En una o dos frases, define con tus palabras qué es una <strong>propuesta de valor</strong>
+            en un proyecto emprendedor.
+          </h2>
+          <input type="text" id="q6" placeholder="Escribe aquí tu definición..." />
+          <div class="feedback neutral" id="fb-q6">
+            Pista: piensa en el beneficio principal que ofreces y por qué el cliente debería elegirte.
+          </div>
+        </section>
+
+        <section class="question" data-type="short">
+          <div class="question-topic">4. Glosario colaborativo – Conceptos clave</div>
+          <h2 class="question-title">
+            Explica brevemente qué entendemos por <strong>mercado meta</strong> o <strong>público objetivo</strong>.
+          </h2>
+          <input type="text" id="q7" placeholder="Escribe aquí tu explicación..." />
+          <div class="feedback neutral" id="fb-q7">
+            Pista: describe para quién está pensada tu propuesta (características y necesidades del cliente).
+          </div>
+        </section>
+
+        <section class="question" data-type="essay">
+          <div class="question-topic">5. Wiki colaborativa</div>
+          <h2 class="question-title">
+            Redacta un breve ensayo (10–15 líneas) sobre tu experiencia de trabajo en equipo y aprendizaje
+            compartido al usar herramientas colaborativas (como wiki o foros) en actividades de emprendimiento.
+            Comenta:
+          </h2>
+          <ul style="margin: 0.5rem 0 0.4rem 1.2rem; font-size: 0.86rem; color: #4b5563;">
+            <li>¿Qué aprendiste de tus compañeros?</li>
+            <li>¿Cómo influyó el trabajo colaborativo en tus ideas emprendedoras?</li>
+            <li>¿Qué mejorarías para futuras actividades en grupo?</li>
+          </ul>
+          <textarea id="q8" rows="6" placeholder="Escribe aquí tu reflexión..."></textarea>
+          <div class="feedback neutral" id="fb-q8">
+            Esta respuesta no tiene una única solución correcta: se valora la reflexión honesta, los ejemplos concretos y la conexión con habilidades emprendedoras.
+          </div>
+        </section>
+
+        <section class="rubric-wrap" id="rubricWrap">
+          <div class="rubric-header" id="rubricToggle" aria-expanded="false">
+            <span>📋 Rúbrica de evaluación</span>
+            <span class="rubric-toggle">▼</span>
+          </div>
+          <div class="rubric-body">
+            <div class="rubric-table-wrap">
+              <table class="rubric-table">
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos máx.</th>
+                    <th class="level-excelente">Excelente (4)</th>
+                    <th class="level-satisfactorio">Satisfactorio (3)</th>
+                    <th class="level-desarrollo">En desarrollo (2)</th>
+                    <th class="level-insuficiente">Insuficiente (1)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Preguntas objetivas</strong> (opción múltiple, V/F, relacionar, ordenar, rompecabezas)</td>
+                    <td>40</td>
+                    <td>8/8 correctas</td>
+                    <td>6–7 correctas</td>
+                    <td>4–5 correctas</td>
+                    <td>Menos de 4</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Respuestas cortas</strong> (propuesta de valor, mercado meta)</td>
+                    <td>30</td>
+                    <td>Definiciones claras y completas</td>
+                    <td>Definiciones adecuadas con algún detalle</td>
+                    <td>Ideas correctas pero incompletas</td>
+                    <td>Incorrectas o en blanco</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ensayo</strong> (reflexión wiki y trabajo en equipo)</td>
+                    <td>30</td>
+                    <td>Reflexión profunda, ejemplos concretos y conexión con emprendimiento</td>
+                    <td>Buena reflexión con ejemplos</td>
+                    <td>Reflexión superficial o pocos ejemplos</td>
+                    <td>Sin reflexión relevante o en blanco</td>
+                  </tr>
+                  <tr class="rubric-total">
+                    <td>Total</td>
+                    <td>100</td>
+                    <td colspan="4">Escala: Excelente 90–100 | Satisfactorio 70–89 | En desarrollo 50–69 | Insuficiente &lt;50</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="rubric-note">La rúbrica sirve de referencia para la calificación. Las preguntas objetivas se corrigen automáticamente; las respuestas abiertas y el ensayo requieren revisión del docente.</p>
+          </div>
+        </section>
+
+        <footer class="exam-footer">
+          <button type="button" class="btn-primary" id="checkBtn">Revisar respuestas</button>
+          <div class="hint">
+            Podrás ver si tus respuestas cerradas son correctas y revisar tus respuestas abiertas.
+          </div>
+          <div class="score" id="scoreBox"></div>
+          <button type="button" class="btn-link" onclick="window.location.href='index.html'">
+            Volver al formulario de acceso
+          </button>
+        </footer>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var usuario = params.get("usuario");
+      var welcomeEl = document.getElementById("welcomeMsg");
+      if (welcomeEl && usuario) welcomeEl.textContent = "Bienvenido, " + usuario;
+
+      const TOTAL_ACTIVITIES = 11;
+      const feedbackMessages = {
+        q1: { correct: "Correcto. La perseverancia y el aprendizaje continuo son valores clave en el emprendimiento.", incorrect: "Incorrecto. Un valor clave es perseverar y aprender de los errores." },
+        q2: { correct: "Correcto. Identificar oportunidades es observar problemas y transformarlos en soluciones.", incorrect: "Incorrecto. La habilidad implica ver problemas y convertirlos en ideas de negocio." },
+        q3: { correct: "Correcto. Las metas claras y medibles permiten diseñar un plan de acción efectivo.", incorrect: "Incorrecto. Sin metas específicas y con plazo es difícil avanzar." },
+        q4: { correct: "Correcto. Una idea viable suele resolver un problema real.", incorrect: "Incorrecto. Un criterio clave es que la idea responda a una necesidad concreta." },
+        q5: { correct: "Correcto. El glosario colaborativo fomenta el aprendizaje entre compañeros.", incorrect: "Incorrecto. El glosario aporta mucho al intercambio y comprensión compartida." }
+      };
+
+      function updateProgress(done) {
+        var el = document.getElementById("progressText");
+        var fill = document.getElementById("progressFill");
+        if (el) el.textContent = done + " / " + TOTAL_ACTIVITIES;
+        if (fill) fill.style.width = (done / TOTAL_ACTIVITIES * 100) + "%";
+      }
+
+      // —— Relacionar (arrastrar y soltar) ——
+      var dragItem = null;
+      document.querySelectorAll(".drag-item").forEach(function (el) {
+        el.addEventListener("dragstart", function (e) {
+          dragItem = el;
+          el.classList.add("dragging");
+          e.dataTransfer.setData("text/plain", el.getAttribute("data-match"));
+          e.dataTransfer.effectAllowed = "move";
+        });
+        el.addEventListener("dragend", function () {
+          el.classList.remove("dragging");
+          dragItem = null;
+        });
+      });
+      document.querySelectorAll(".drop-zone").forEach(function (zone) {
+        zone.addEventListener("dragover", function (e) {
+          e.preventDefault();
+          if (!zone.classList.contains("matched")) zone.classList.add("drag-over");
+        });
+        zone.addEventListener("dragleave", function () { zone.classList.remove("drag-over"); });
+        zone.addEventListener("drop", function (e) {
+          e.preventDefault();
+          zone.classList.remove("drag-over");
+          if (!dragItem || zone.classList.contains("matched")) return;
+          var match = dragItem.getAttribute("data-match");
+          var id = zone.getAttribute("data-id");
+          var defText = zone.querySelector(".def-text");
+          zone.classList.add("matched");
+          zone.innerHTML = "<strong>" + dragItem.textContent.trim() + "</strong>";
+          dragItem.style.display = "none";
+          zone.setAttribute("data-dropped", match);
+        });
+      });
+
+      // —— Ordenar pasos (arrastrar) ——
+      var orderList = document.getElementById("orderList");
+      if (orderList) {
+        var draggedOrder = null;
+        orderList.querySelectorAll(".order-item").forEach(function (item) {
+          item.setAttribute("draggable", "true");
+          item.addEventListener("dragstart", function (e) {
+            draggedOrder = item;
+            item.classList.add("dragging");
+            e.dataTransfer.effectAllowed = "move";
+          });
+          item.addEventListener("dragend", function () {
+            item.classList.remove("dragging");
+            draggedOrder = null;
+          });
+          item.addEventListener("dragover", function (e) {
+            e.preventDefault();
+            if (draggedOrder && draggedOrder !== item) {
+              var all = orderList.querySelectorAll(".order-item");
+              var idx = Array.prototype.indexOf.call(all, item);
+              var dragIdx = Array.prototype.indexOf.call(all, draggedOrder);
+              if (idx > dragIdx) item.parentNode.insertBefore(draggedOrder, item.nextSibling);
+              else item.parentNode.insertBefore(draggedOrder, item);
+            }
+          });
+        });
+      }
+
+      // —— Rompecabezas de palabra ——
+      var puzzleWord = "PERSEVERANCE";
+      var puzzleAnswer = [];
+      var puzzleSlots = [];
+      function buildPuzzleSlots() {
+        var cont = document.getElementById("puzzleAnswer");
+        if (!cont) return;
+        cont.innerHTML = "";
+        puzzleSlots = [];
+        for (var i = 0; i < puzzleWord.length; i++) {
+          var s = document.createElement("span");
+          s.className = "slot";
+          s.setAttribute("data-index", i);
+          s.textContent = "";
+          puzzleSlots.push(s);
+          cont.appendChild(s);
+        }
+      }
+      function fillPuzzleSlots() {
+        puzzleSlots.forEach(function (s, i) { s.textContent = puzzleAnswer[i] || ""; });
+      }
+      document.querySelectorAll(".puzzle-letter").forEach(function (letter) {
+        letter.addEventListener("click", function () {
+          if (this.classList.contains("used") || puzzleAnswer.length >= puzzleWord.length) return;
+          var l = this.getAttribute("data-letter");
+          puzzleAnswer.push(l);
+          this.classList.add("used");
+          fillPuzzleSlots();
+          var fb = document.getElementById("fb-puzzle");
+          fb.style.display = "none";
+        });
+      });
+      document.getElementById("puzzleReset").addEventListener("click", function () {
+        puzzleAnswer = [];
+        document.querySelectorAll(".puzzle-letter").forEach(function (el) { el.classList.remove("used"); });
+        fillPuzzleSlots();
+        var fb = document.getElementById("fb-puzzle");
+        fb.style.display = "none";
+        fb.className = "feedback";
+      });
+      buildPuzzleSlots();
+
+      // —— Rúbrica: mostrar/ocultar ——
+      var rubricWrap = document.getElementById("rubricWrap");
+      var rubricToggle = document.getElementById("rubricToggle");
+      if (rubricWrap && rubricToggle) {
+        rubricToggle.addEventListener("click", function () {
+          rubricWrap.classList.toggle("open");
+          rubricToggle.setAttribute("aria-expanded", rubricWrap.classList.contains("open"));
+        });
+      }
+
+      // —— Revisar respuestas ——
+      var checkBtn = document.getElementById("checkBtn");
+      var scoreBox = document.getElementById("scoreBox");
+
+      checkBtn.addEventListener("click", function () {
+        var score = 0;
+        var totalAuto = 8; // 5 clásicas + match + order + puzzle
+
+        function setFeedback(id, correct, correctMsg, incorrectMsg) {
+          var fb = document.getElementById(id);
+          if (!fb) return;
+          fb.classList.add("pop-in");
+          fb.style.display = "block";
+          if (correct) {
+            score++;
+            fb.textContent = correctMsg;
+            fb.className = "feedback correct pop-in";
+          } else {
+            fb.textContent = incorrectMsg;
+            fb.className = "feedback incorrect pop-in";
+          }
+        }
+
+        var q1 = document.querySelector("input[name='q1']:checked");
+        var fb1 = document.getElementById("fb-q1");
+        if (q1) {
+          setFeedback("fb-q1", q1.value === "c", feedbackMessages.q1.correct, feedbackMessages.q1.incorrect);
+        } else { fb1.style.display = "block"; fb1.className = "feedback neutral"; fb1.textContent = "Selecciona una opción."; }
+
+        var q2 = document.querySelector("input[name='q2']:checked");
+        if (q2) setFeedback("fb-q2", q2.value === "b", feedbackMessages.q2.correct, feedbackMessages.q2.incorrect);
+        else { var fb2 = document.getElementById("fb-q2"); fb2.style.display = "block"; fb2.className = "feedback neutral"; fb2.textContent = "Selecciona una opción."; }
+
+        var q3 = document.querySelector("input[name='q3']:checked");
+        if (q3) setFeedback("fb-q3", q3.value === "c", feedbackMessages.q3.correct, feedbackMessages.q3.incorrect);
+        else { var fb3 = document.getElementById("fb-q3"); fb3.style.display = "block"; fb3.className = "feedback neutral"; fb3.textContent = "Selecciona una opción."; }
+
+        var q4 = document.querySelector("input[name='q4']:checked");
+        if (q4) setFeedback("fb-q4", q4.value === "true", feedbackMessages.q4.correct, feedbackMessages.q4.incorrect);
+        else { var fb4 = document.getElementById("fb-q4"); fb4.style.display = "block"; fb4.className = "feedback neutral"; fb4.textContent = "Selecciona V o F."; }
+
+        var q5 = document.querySelector("input[name='q5']:checked");
+        if (q5) setFeedback("fb-q5", q5.value === "false", feedbackMessages.q5.correct, feedbackMessages.q5.incorrect);
+        else { var fb5 = document.getElementById("fb-q5"); fb5.style.display = "block"; fb5.className = "feedback neutral"; fb5.textContent = "Selecciona V o F."; }
+
+        // Match
+        var zones = document.querySelectorAll(".drop-zone.matched");
+        var matchOk = zones.length === 4;
+        if (matchOk) {
+          zones.forEach(function (z) {
+            if (z.getAttribute("data-dropped") !== z.getAttribute("data-id")) matchOk = false;
+          });
+        }
+        setFeedback("fb-match", matchOk,
+          "Correcto. Has relacionado bien los conceptos con sus definiciones.",
+          "Revisa las relaciones. Cada concepto debe ir con su definición correcta.");
+
+        // Order
+        var items = document.querySelectorAll("#orderList .order-item");
+        var orderOk = items.length === 4 && items[0].getAttribute("data-order") === "1" && items[1].getAttribute("data-order") === "2" && items[2].getAttribute("data-order") === "3" && items[3].getAttribute("data-order") === "4";
+        setFeedback("fb-order", orderOk,
+          "Correcto. El orden lógico del Plan de Vida Emprendedor es: sueños → metas → plan de acción → ejecutar y revisar.",
+          "Orden incorrecto. El orden debe ser: 1) Identificar sueños, 2) Definir metas, 3) Plan de acción, 4) Ejecutar y revisar.");
+
+        // Puzzle
+        var userWord = puzzleAnswer.join("");
+        var puzzleOk = userWord === puzzleWord;
+        var fbPuzzle = document.getElementById("fb-puzzle");
+        fbPuzzle.style.display = "block";
+        fbPuzzle.classList.add("pop-in");
+        if (puzzleOk) {
+          score++;
+          fbPuzzle.textContent = "Correcto. La palabra es PERSEVERANCE (perseverancia): no rendirse ante las dificultades.";
+          fbPuzzle.className = "feedback correct pop-in";
+        } else if (puzzleAnswer.length < puzzleWord.length) {
+          fbPuzzle.textContent = "Completa la palabra haciendo clic en las letras en el orden correcto.";
+          fbPuzzle.className = "feedback neutral pop-in";
+        } else {
+          fbPuzzle.textContent = "La palabra correcta es PERSEVERANCE. Usa «Reiniciar palabra» e intenta de nuevo.";
+          fbPuzzle.className = "feedback incorrect pop-in";
+        }
+
+        // Respuestas abiertas
+        var q6 = document.getElementById("q6").value.trim();
+        var q7 = document.getElementById("q7").value.trim();
+        var q8 = document.getElementById("q8").value.trim();
+        if (q6.length > 0) {
+          var fb6 = document.getElementById("fb-q6");
+          fb6.textContent = "Gracias. Revisa si tu definición menciona el beneficio principal para el cliente y lo que te hace diferente.";
+          fb6.className = "feedback neutral";
+          fb6.style.display = "block";
+        }
+        if (q7.length > 0) {
+          var fb7 = document.getElementById("fb-q7");
+          fb7.textContent = "Bien. Incluye que es un grupo específico de personas con características y necesidades similares.";
+          fb7.className = "feedback neutral";
+          fb7.style.display = "block";
+        }
+        if (q8.length > 0) {
+          var fb8 = document.getElementById("fb-q8");
+          fb8.textContent = "Muy bien. Incluye ejemplos concretos y conexión con habilidades emprendedoras.";
+          fb8.className = "feedback neutral";
+          fb8.style.display = "block";
+        }
+
+        scoreBox.textContent = "Preguntas y actividades correctas: " + score + " de " + totalAuto;
+        updateProgress(11);
+      });
+    })();
+  </script>
+</body>
+</html>

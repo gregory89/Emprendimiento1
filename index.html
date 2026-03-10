@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inicio de sesión - Plataforma de exámenes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #fef3c7, #e0f2fe);
+      color: #0f172a;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .top-bar {
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+      color: #e5f2ff;
+      padding: 0.6rem 1rem;
+      border-radius: 10px 10px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.18);
+    }
+
+    .top-bar-left {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .top-bar-right {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .form-container {
+      background-color: #ffffff;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.16);
+      padding: 2rem 2.2rem 2.4rem;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-top: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-container::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-left: 6px solid #f97316;
+      border-radius: 0 0 0 12px;
+      pointer-events: none;
+    }
+
+    .form-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .form-header h1 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #1d4ed8;
+    }
+
+    .form-header p {
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+
+    label span {
+      color: #ea580c;
+      margin-left: 0.1rem;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      background-color: #eff6ff;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: #2563eb;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+
+    input[type="text"]::placeholder,
+    input[type="password"]::placeholder {
+      color: #9ca3af;
+    }
+
+    .form-footer {
+      margin-top: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(234, 88, 12, 0.4);
+      background: linear-gradient(135deg, #ea580c, #c2410c);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
+    }
+
+    .note {
+      font-size: 0.78rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .page-wrapper {
+        max-width: 100%;
+      }
+
+      .form-container {
+        padding: 1.6rem 1.4rem 2rem;
+      }
+
+      .form-header h1 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="top-bar">
+      <div class="top-bar-left">
+        Centro educativo
+      </div>
+      <div class="top-bar-right">
+        Plataforma de exámenes
+      </div>
+    </div>
+
+    <main class="form-container" aria-labelledby="titulo-form">
+      <div class="form-inner">
+        <header class="form-header">
+          <h1 id="titulo-form">Inicio de sesión</h1>
+          <p>Ingresa con tu nombre o matrícula y contraseña para acceder al examen.</p>
+        </header>
+
+        <form action="examen.html" method="get" id="loginForm" autocomplete="on">
+          <div class="form-group">
+            <label for="usuario">
+              Nombre o matrícula <span>*</span>
+            </label>
+            <input
+              type="text"
+              id="usuario"
+              name="usuario"
+              placeholder="Ej.: Ana María López o 2026-0458"
+              required
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">
+              Contraseña <span>*</span>
+            </label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Introduce tu contraseña"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="submit-btn">
+              Acceder al examen
+            </button>
+            <p class="note">
+              Los campos marcados con <span>*</span> son obligatorios.
+            </p>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      var usuario = document.getElementById("usuario").value.trim();
+      var password = document.getElementById("password").value;
+      if (!usuario || !password) return; // deja que el required del HTML actúe
+      e.preventDefault();
+      // No enviar contraseña por URL; solo redirigir con nombre/matrícula
+      window.location.href = "examen.html?usuario=" + encodeURIComponent(usuario);
+    });
+  </script>
+</body>
+</html>
